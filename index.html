@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khushbu Jewellers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #FFFBF9; /* Softer, lighter background */
+        }
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        /* Animation for section title underline */
+        @keyframes grow-underline {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+        .animated-underline::after {
+            content: '';
+            display: block;
+            width: 5rem;
+            height: 2px;
+            background-color: #D1A488; /* A soft, elegant accent color */
+            margin: 0.5rem auto 0;
+            transform-origin: center;
+            animation: grow-underline 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            animation-delay: 0.2s;
+        }
+        /* Animation for sliding text on category cards */
+        @keyframes gentle-slide {
+            0%, 100% { transform: translateX(-5%); }
+            50% { transform: translateX(5%); }
+        }
+        .animate-gentle-slide {
+            animation: gentle-slide 5s ease-in-out infinite;
+        }
+        .group:hover .animate-gentle-slide {
+            animation-play-state: paused;
+        }
+
+        /* Hide scrollbar utility */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Carousel Animation for Mobile */
+        @keyframes scroll-carousel {
+            from { transform: translateX(0); }
+            /* Card is w-40 (10rem) + mx-2 (0.5rem * 2 = 1rem) = 11rem wide. 9 categories. */
+            to { transform: translateX(calc(-11rem * 9)); }
+        }
+
+        .scrolling-carousel .scrolling-track {
+            animation: scroll-carousel 36s linear infinite;
+        }
+
+        .scrolling-carousel:hover .scrolling-track {
+            animation-play-state: paused;
+        }
+
+        /* Animation for image fade-in on Product Detail Page */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .image-fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.552.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-gray-800">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
